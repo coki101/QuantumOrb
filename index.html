@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c14">
+  <meta name="description" content="Trace wallet connections, examine token controls and explore the distribution behind Solana memecoins with QuantumOrb.">
+  <title>QuantumOrb — On-chain intelligence</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/identity/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/identity/favicon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/orb.js"></script>
+  <script defer src="js/reader.js"></script>
+  <script defer src="js/walkthrough.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  </defs></svg>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="QuantumOrb home">
+        <img src="assets/identity/quantumorb.png" width="52" height="52" alt="">
+        <span>Quantum<span>Orb</span><small>On-chain intelligence</small></span>
+      </a>
+      <div class="contract">
+        <div class="contract-text"><span class="ca-label">Solana contract</span>
+          <code id="contract-value">EiN69j8KVE5uYKheVkeVwptEVwRP5JtDhJDMGm1ppump</code>
+        </div>
+        <button id="copy-ca" class="copy" type="button" aria-label="Copy full contract address" title="Copy full contract address"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+      </div>
+      <div class="actions head-actions"><a class="button buy" data-buy href="https://pump.fun/coin/EiN69j8KVE5uYKheVkeVwptEVwRP5JtDhJDMGm1ppump" target="_blank" rel="noopener noreferrer">Buy <span data-ticker>$QORB</span><svg aria-hidden="true"><use href="#external"/></svg></a><a class="button primary" data-app href="https://quantumorb.app/" target="_blank" rel="noopener noreferrer">Launch app</a></div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="rule"></span> Solana / Wallet intelligence</p>
+          <h1 id="hero-title">The wallet count<br>is not the<br><em>whole story.</em></h1>
+          <p class="lead">Twenty wallets can belong to four people. Trace the links between holders, follow the first buyers and see who controls a Solana token’s supply.</p>
+          <div class="actions hero-actions"><a class="button primary" data-app href="https://quantumorb.app/" target="_blank" rel="noopener noreferrer">Launch app</a><a class="button secondary" href="#experience">Explore a sample</a></div>
+          <details class="orb-tools">
+            <summary><svg aria-hidden="true"><use href="#adjust"/></svg> Orb controls</summary>
+            <div class="orb-options" role="group" aria-label="Sphere controls">
+              <div class="segments" aria-label="Network layer" role="group">
+                <button data-mode="network" aria-pressed="true">Network</button>
+                <button data-mode="clusters" aria-pressed="false">Clusters</button>
+                <button data-mode="risk" aria-pressed="false">Risk</button>
+              </div>
+              <button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset</button><button id="export4k">Export 4K PNG</button>
+            </div>
+            <p class="orb-note"><strong id="scene-title">Network overview</strong> · <span id="scene-description">Drag or use the arrow keys to orbit.</span></p>
+          </details>
+        </div>
+        <div class="scene" id="scene">
+          <canvas id="orb" tabindex="0" role="img" aria-label="Illustrative wallet network of 1,440 nodes. Drag or use the arrow keys to rotate.">Illustrative wallet network.</canvas>
+          <img class="orb-fallback" src="assets/orb-640.webp" alt="Illustrative orbital network" hidden>
+        </div>
+      </div>
+    </section>
+    <div class="facts-band"><dl class="wrap facts">
+      <div><dt>Holder analysis</dt><dd>Top 20</dd></div><div><dt>Risk score</dt><dd>0–100</dd></div>
+      <div><dt>Token checks</dt><dd>Five checks</dd></div><div><dt>Network</dt><dd>Solana</dd></div>
+    </dl></div>
+
+    <section id="features" class="section wrap" aria-labelledby="features-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="rule"></span> Intelligence layer</p><h2 id="features-title">What the chart <em>leaves out.</em></h2></div>
+        <p>Follow the links between holders, measure selling pressure and see who can still change the token.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <a class="art-link" href="assets/studio/wallet-links-3840.webp" aria-label="Enlarge illustration: Wallet relationships" data-art-title="Wallet relationships">
+            <img src="assets/studio/wallet-links-640.webp" srcset="assets/studio/wallet-links-640.webp 640w, assets/studio/wallet-links-1280.webp 1280w, assets/studio/wallet-links-1672.webp 1672w, assets/studio/wallet-links-3840.webp 3840w"
+              sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 55vw, 735px" width="3840" height="2160" loading="lazy" decoding="async" alt="Two clusters of sapphire and graphite spheres joined by a single illuminated bridge.">
+            <span class="art-expand" aria-hidden="true"><svg><use href="#enlarge"/></svg></span>
+          </a>
+          <div class="feature-copy"><h3>Wallet relationships</h3><p>Trace transfers between the largest holders to uncover concentration spread across separate addresses.</p></div>
+        </article>
+        <article class="feature">
+          <a class="art-link" href="assets/studio/market-depth-3840.webp" aria-label="Enlarge illustration: Trading pressure" data-art-title="Trading pressure">
+            <img src="assets/studio/market-depth-640.webp" srcset="assets/studio/market-depth-640.webp 640w, assets/studio/market-depth-1280.webp 1280w, assets/studio/market-depth-1672.webp 1672w, assets/studio/market-depth-3840.webp 3840w"
+              sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 40vw, 340px" width="3840" height="2160" loading="lazy" decoding="async" alt="Stepped banks of glass flank a gold curve that drops into the gap between them.">
+            <span class="art-expand" aria-hidden="true"><svg><use href="#enlarge"/></svg></span>
+          </a>
+          <div class="feature-copy"><h3>Trading pressure</h3><p>Compare early buyers’ remaining positions with pool liquidity to explore the impact of a concentrated sale.</p></div>
+        </article>
+        <article class="feature">
+          <a class="art-link" href="assets/studio/authority-lock-3840.webp" aria-label="Enlarge illustration: Token controls" data-art-title="Token controls">
+            <img src="assets/studio/authority-lock-640.webp" srcset="assets/studio/authority-lock-640.webp 640w, assets/studio/authority-lock-1280.webp 1280w, assets/studio/authority-lock-1672.webp 1672w, assets/studio/authority-lock-3840.webp 3840w"
+              sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 40vw, 340px" width="3840" height="2160" loading="lazy" decoding="async" alt="An exploded lock exposes its metal cylinder, blue glass disc and ceramic housing.">
+            <span class="art-expand" aria-hidden="true"><svg><use href="#enlarge"/></svg></span>
+          </a>
+          <div class="feature-copy"><h3>Token controls</h3><p>Inspect mint and freeze authorities, metadata permissions and who can withdraw liquidity.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section case-section" aria-labelledby="case-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow"><span class="rule"></span> Interactive case study</p><h2 id="case-heading">Same 20 wallets.<br><em>A different picture.</em></h2></div>
+          <p>Explore a fictional token. Reveal the links between its holders, then test how selling into a pool changes its spot price.</p>
+        </div>
+        <div class="case-grid">
+          <article class="instrument">
+            <div class="instrument-title"><h3>Operator discovery</h3><span>Sample map</span></div>
+            <div class="readout"><strong id="case-count">20</strong><span id="case-caption">Wallet addresses</span></div>
+            <figure class="diagram">
+              <svg id="map" viewBox="0 0 540 220" role="img" aria-label="Illustrative wallet map"></svg>
+              <figcaption id="map-caption">Twenty wallet addresses in the sample.</figcaption>
+            </figure>
+            <div class="segments" role="group" aria-label="Map view"><button data-map="wallets" aria-pressed="true">Wallets</button><button data-map="links" aria-pressed="false">Links</button><button data-map="operators" aria-pressed="false">Operators</button></div>
+            <div class="instrument-foot"><p id="case-text">An address count alone cannot show how many people control the supply.</p><button id="case-next" class="text-button">Reveal links</button></div>
+          </article>
+          <article class="instrument pressure">
+            <div class="instrument-title"><h3>Liquidity stress test</h3><span>Example pool</span></div>
+            <div class="readout"><strong id="impact">−30.6%</strong><span>Spot price change</span></div>
+            <figure class="diagram"><svg id="curve" viewBox="0 0 476 160" role="img" aria-label="Illustrative price impact curve"></svg>
+              <figcaption>Simulated marginal price after a sale into a fixed pool.</figcaption>
+            </figure>
+            <div class="range-label"><label for="sell-size">Sale as a share of the token reserve</label><output id="sale-value" for="sell-size">20%</output></div>
+            <input id="sell-size" type="range" min="0" max="100" step="5" value="20">
+            <div class="range-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+            <div class="instrument-foot"><p>Constant-product model with zero fees and no other trades.</p><a class="text-button" data-app href="https://quantumorb.app/" rel="noopener noreferrer" target="_blank">Open scanner</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section wrap" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="rule"></span> Scanner walkthrough</p><h2 id="workflow-title">From contract to verdict.</h2></div>
+        <p>Follow a Solana contract through seven stages. Each stage answers a different question about the token.</p>
+      </div>
+      <div class="walkthrough">
+        <div class="walk-tabs" aria-label="Scanner stages" role="group">
+          <button data-walk="0" aria-pressed="true"><small>01</small> Holders</button>
+          <button data-walk="1" aria-pressed="false"><small>02</small> Links</button>
+          <button data-walk="2" aria-pressed="false"><small>03</small> Buyers</button>
+          <button data-walk="3" aria-pressed="false"><small>04</small> Creator</button>
+          <button data-walk="4" aria-pressed="false"><small>05</small> Token</button>
+          <button data-walk="5" aria-pressed="false"><small>06</small> Scenario</button>
+          <button data-walk="6" aria-pressed="false"><small>07</small> Score</button>
+        </div>
+        <div class="walk-body">
+          <div class="walk-copy"><p id="walk-kicker" class="eyebrow">Distribution</p><h3 id="walk-title">Read the largest holders.</h3>
+            <p id="walk-description">Inspect the top 20 addresses against the tradable supply, excluding pools, lockers, burn addresses and the bonding curve.</p>
+            <blockquote id="walk-question">Who holds the supply that can actually be sold?</blockquote>
+            <div class="walk-actions"><button class="text-button" id="walk-prev" disabled>Previous</button><button class="button secondary" id="walk-next">Next stage</button></div>
+          </div>
+          <figure class="walk-figure"><svg id="walk-visual" viewBox="0 0 450 210" role="img" aria-label="Example holder distribution"></svg><figcaption><span>Illustrative analysis</span><span id="walk-index">01 / 07</span></figcaption></figure>
+        </div>
+      </div>
+      <p class="source-note">The walkthrough follows <a href="https://quantumorb.app/" target="_blank" rel="noopener noreferrer">QuantumOrb’s scanner methodology</a>. Five checks contribute to the risk score.</p>
+    </section>
+    <section id="radar" class="section wrap" aria-labelledby="radar-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Launch intelligence</p><h2 id="radar-title">Before the next launch.</h2></div></div>
+      <div class="launch-grid">
+        <article class="launch-story"><a class="art-link" href="assets/studio/launch-array-3840.webp" aria-label="Enlarge illustration: Follow new launches" data-art-title="Follow new launches">
+            <img src="assets/studio/launch-array-640.webp" srcset="assets/studio/launch-array-640.webp 640w, assets/studio/launch-array-1280.webp 1280w, assets/studio/launch-array-1672.webp 1672w, assets/studio/launch-array-3840.webp 3840w"
+              sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1500px) 45vw, 690px" width="3840" height="2160" loading="lazy" decoding="async" alt="An optical scanner sweeps a sector of an etched glass radar disc.">
+            <span class="art-expand" aria-hidden="true"><svg><use href="#enlarge"/></svg></span>
+          </a>
+          <div><p class="eyebrow">Radar / Discovery</p><h3>Follow new launches.</h3><p>Explore new Pump.fun tokens, filter the feed and inspect the reasons behind each launch screening.</p></div>
+        </article>
+        <article class="launch-story"><a class="art-link" href="assets/studio/funding-trace-3840.webp" aria-label="Enlarge illustration: Investigate the creator" data-art-title="Investigate the creator">
+            <img src="assets/studio/funding-trace-640.webp" srcset="assets/studio/funding-trace-640.webp 640w, assets/studio/funding-trace-1280.webp 1280w, assets/studio/funding-trace-1672.webp 1672w, assets/studio/funding-trace-3840.webp 3840w"
+              sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1500px) 45vw, 690px" width="3840" height="2160" loading="lazy" decoding="async" alt="An illuminated funding path branches between three glass junctions on a graphite plate.">
+            <span class="art-expand" aria-hidden="true"><svg><use href="#enlarge"/></svg></span>
+          </a>
+          <div><p class="eyebrow">Shield &amp; Guard</p><h3>Investigate the creator.</h3><p>Trace previous launches, early supply concentration and remaining developer holdings.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="faq" class="section wrap faq-layout" aria-labelledby="faq-title">
+      <div><p class="eyebrow"><span class="rule"></span> Before you scan</p><h2 id="faq-title">Reading the score.</h2></div>
+      <div class="faq">
+        <details><summary>What does QuantumOrb analyze?</summary><p>Solana memecoin ownership, wallet relationships, early buyers, creator activity, token authorities, liquidity and estimated selling impact.</p></details>
+        <details><summary>Does a high score guarantee a safe token?</summary><p>No. The score reflects available public data and documented rules. Wallet links may be incomplete, conditions can change and a token can lose value.</p></details>
+        <details><summary>Is the case study a live scan?</summary><p>The case study uses fictional wallets and a simplified pool to explain the analysis. Open the scanner to investigate a real token.</p></details>
+        <details><summary>Do I need to buy $QORB to use this page?</summary><p>All examples on this page are public. You can explore them without buying the token or connecting a wallet.</p></details>
+      </div>
+    </section>
+    <section class="closing"><div class="wrap closing-inner">
+      <div><p class="eyebrow"><span class="rule"></span> Open the scanner</p><h2>Look inside your next token.</h2><p>Paste a Solana contract into QuantumOrb and examine the evidence behind its distribution.</p></div>
+      <div class="actions"><a class="button primary" data-app href="https://quantumorb.app/" target="_blank" rel="noopener noreferrer">Launch app</a><a class="button buy" data-buy href="https://pump.fun/coin/EiN69j8KVE5uYKheVkeVwptEVwRP5JtDhJDMGm1ppump" target="_blank" rel="noopener noreferrer">Buy <span data-ticker>$QORB</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><img src="assets/identity/quantumorb.png" width="31" height="31" alt=""><span>Quantum<span>Orb</span></span></a><p>Independent landing page. Illustrations use sample data. On-chain scores cannot guarantee outcomes.</p></footer>
+  <dialog class="art-viewer" id="art-viewer" aria-labelledby="art-title">
+    <div class="viewer-toolbar"><h2 id="art-title"></h2><form method="dialog"><button class="viewer-close" autofocus aria-label="Close illustration"><svg aria-hidden="true"><use href="#close"/></svg></button></form></div>
+    <img id="art-full" width="3840" height="2160" alt="">
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
